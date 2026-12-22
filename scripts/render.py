@@ -311,11 +311,11 @@ def activity(st):
     cells = [(st["total"], "CONTRIBUTIONS"), (st["active"], "ACTIVE DAYS"),
              (st["longest"], "DAY BEST STREAK"),
              (st["busiest"]["count"], f"BUSIEST / {MONTHS[bd.month - 1]} {bd.day:02d}")]
-    b += f'<rect x="590" y="36" width="1" height="{h - 72}" fill="{LINE}"/>'
+    b += f'<rect x="582" y="36" width="1" height="{h - 72}" fill="{LINE}"/>'
     for i, (n, lab) in enumerate(cells):
-        x, y = 622 + (i % 2) * 124, 118 + (i // 2) * 104
+        x, y = 612 + (i % 2) * 136, 118 + (i // 2) * 104
         d = .6 + i * .12
-        b += count_up(n, x, y, f'class="d" font-size="58" fill="{ORANGE if i == 0 else INK}"', d)
+        b += count_up(n, x, y, f'class="d" font-size="56" fill="{ORANGE if i == 0 else INK}"', d)
         b += (f'<text x="{x}" y="{y + 22}" class="m" font-size="10" fill="{MUTED}" letter-spacing="1" '
               f'style="{anim("fade", .6, d)}">{lab}</text>')
     return svg(w, h, f"{st['total']:,} contributions in the last year across {st['active']} active days.",
