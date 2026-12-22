@@ -1,8 +1,8 @@
-<a href="https://github.com/ahmadmeselmani?tab=repositories&type=source"><img src="./cards/hero.svg" width="100%" alt="Ahmad Meselmani. Software engineer: TypeScript, Go, Linux, local AI agents." /></a>
+<a href="https://github.com/meselmanilens"><img src="./cards/hero.svg" width="100%" alt="Ahmad Meselmani, founder of Meselmani Lens. Eyes watching. Brain thinking. Skills executing." /></a>
 
-<a href="https://github.com/ahmadmeselmani/nestjs-starter-kit"><img src="./cards/build.svg" width="32.5%" alt="Build: stars earned in the open" /></a>
-<a href="https://github.com/ahmadmeselmani/optimus"><img src="./cards/agents.svg" width="32.5%" alt="Agents: 100% local, optimus is a TUI for Ollama" /></a>
-<a href="https://github.com/ahmadmeselmani?tab=repositories&type=source"><img src="./cards/systems.svg" width="32.5%" alt="Systems: contributions this year" /></a>
+<a href="https://github.com/ahmadmeselmani?tab=stars"><img src="./cards/watch.svg" width="32.5%" alt="Watch. Eyes watching: repos starred" /></a>
+<a href="https://github.com/ahmadmeselmani?tab=repositories&type=fork"><img src="./cards/think.svg" width="32.5%" alt="Think. Brain thinking: codebases forked and studied" /></a>
+<a href="https://github.com/ahmadmeselmani?tab=repositories&type=source"><img src="./cards/execute.svg" width="32.5%" alt="Execute. Skills executing: contributions in the last year" /></a>
 
 <a href="https://github.com/ahmadmeselmani/nestjs-starter-kit"><img src="./cards/repo-nestjs-starter-kit.svg" width="49.5%" alt="nestjs-starter-kit" /></a>
 <a href="https://github.com/ahmadmeselmani/optimus"><img src="./cards/repo-optimus.svg" width="49.5%" alt="optimus" /></a>
