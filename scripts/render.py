@@ -10,6 +10,7 @@ calendar + repo API), caches it in data/, then draws every card.
 """
 import base64
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -461,6 +462,20 @@ SOCIALS = [("link-x", "X", "@ahmadmeselmanii", "X"),
 
 # ---------------------------------------------------------------- main
 
+def stamp_readme(out):
+    """Version every card link by its layout, so GitHub's image cache never serves a stale design."""
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    for name, content in out.items():
+        shape = re.sub(r"<style>.*?</style>", "", content, flags=re.S)  # fonts aside
+        shape = re.sub(r">[^<]*<", "><", shape)                         # numbers and words aside
+        shape = re.sub(r"<(rect|circle)[^>]*/>", "", shape)             # data marks aside
+        v = hashlib.sha1(shape.encode()).hexdigest()[:8]
+        text = re.sub(rf'(\./cards/{re.escape(name)}\.svg)(\?v=\w+)?"', rf'\1?v={v}"', text)
+    if text != readme.read_text():
+        readme.write_text(text)
+
+
 def main():
     days, profile = load_data()
     st = stats(days)
@@ -487,6 +502,8 @@ def main():
         (ROOT / "banners" / "linkedin-1584x396.svg").write_text(banner(profile, 1584, 396, 1.0, 640, 15))
     for name, content in out.items():
         (CARDS / f"{name}.svg").write_text(content)
+    if not STATIC:
+        stamp_readme(out)
     print(f"rendered {len(out)} cards -> {CARDS}  (total={st['total']}, stars={profile['stars']})")
 
 
