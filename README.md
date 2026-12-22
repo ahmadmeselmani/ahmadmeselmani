@@ -13,8 +13,6 @@
 
 <img src="./cards/graph.svg" width="100%" alt="Contribution graph" />
 
-<p align="center">
-  <a href="https://x.com/ahmadmeselmanii">X</a> &nbsp;·&nbsp;
-  <a href="https://www.threads.net/@ahmad.meselmanii">Threads</a> &nbsp;·&nbsp;
-  <sub>cards redrawn daily by <a href="./scripts/render.py">one Python script</a></sub>
-</p>
+<a href="https://x.com/ahmadmeselmanii"><img src="./cards/link-x.svg" width="32.5%" alt="X: @ahmadmeselmanii" /></a>
+<a href="https://www.threads.com/@ahmad.meselmanii"><img src="./cards/link-threads.svg" width="32.5%" alt="Threads: @ahmad.meselmanii" /></a>
+<a href="https://github.com/meselmanilens"><img src="./cards/link-lens.svg" width="32.5%" alt="Company: Meselmani Lens" /></a>
