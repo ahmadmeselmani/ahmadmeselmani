@@ -1,0 +1,79 @@
+{
+ "hireable": true,
+ "location": "Lebanon",
+ "stars": 53,
+ "repos": {
+  "ai_summarizer": {
+   "description": "AI summarizer app",
+   "language": "JavaScript",
+   "stars": 1,
+   "forks": 0
+  },
+  "backend-movies": {
+   "description": "Movies Reviews Aggregator",
+   "language": "TypeScript",
+   "stars": 1,
+   "forks": 0
+  },
+  "catch-the-falling-objects": {
+   "description": "My first game \ud83d\ude02",
+   "language": "Lua",
+   "stars": 1,
+   "forks": 0
+  },
+  "FinTech": {
+   "description": "FinTech API Golang",
+   "language": "Go",
+   "stars": 1,
+   "forks": 0
+  },
+  "footlocker-bot": {
+   "description": "Footlocker USA Sneaker Bot",
+   "language": "Go",
+   "stars": 15,
+   "forks": 3
+  },
+  "frontend-movies": {
+   "description": "Movies reviews aggregator client",
+   "language": "HTML",
+   "stars": 1,
+   "forks": 0
+  },
+  "gamestop-monitor": {
+   "description": "Gamestop Products Monitoring",
+   "language": "Go",
+   "stars": 2,
+   "forks": 1
+  },
+  "mr-meselmani": {
+   "description": "About Me",
+   "language": "",
+   "stars": 1,
+   "forks": 0
+  },
+  "nestjs-starter-kit": {
+   "description": "\ud83c\udff9\ud83d\udc51 A starter kit for NestJS with Prisma, Passport, Zod, Swagger, and more. Built to be a solid foundation for YOUR next project \ud83d\udc51\ud83c\udff9.",
+   "language": "TypeScript",
+   "stars": 27,
+   "forks": 6
+  },
+  "optimus": {
+   "description": "Optimus is a free, open-source terminal UI for chatting with local Ollama models, featuring streaming responses, easy model switching, and persistent configuration.",
+   "language": "Go",
+   "stars": 1,
+   "forks": 0
+  },
+  "ridgeline-promotions": {
+   "description": "",
+   "language": "TypeScript",
+   "stars": 1,
+   "forks": 0
+  },
+  "valsoft-assessment": {
+   "description": "",
+   "language": "Shell",
+   "stars": 1,
+   "forks": 0
+  }
+ }
+}
