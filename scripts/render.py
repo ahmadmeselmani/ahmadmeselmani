@@ -242,15 +242,14 @@ def seal(cx, cy, r):
             f'<path d="{GLASSES}" fill="{INK}" fill-rule="evenodd"/></svg></g>')
 
 
-def hero(profile):
-    w, h = 880, 366
+def hero_parts(profile):
+    """Hero artwork without its card frame, so banners can reuse it."""
     name = 'class="d" font-size="76" letter-spacing="1"'
     defs = (f'<clipPath id="nm"><text x="38" y="236" {name}>MESELMANI</text></clipPath>'
             '<path id="ring" d="M 8,32 A 24,24 0 1,1 56,32 A 24,24 0 1,1 8,32"/>'
             f'<radialGradient id="glow"><stop offset="0" stop-color="{GOLD}" stop-opacity=".16"/>'
             f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>')
-    b = frame(w, h, BG)
-    b += f'<circle cx="728" cy="160" r="190" fill="url(#glow)" style="{anim("fade", 1.6, .4)}"/>'
+    b = f'<circle cx="728" cy="160" r="190" fill="url(#glow)" style="{anim("fade", 1.6, .4)}"/>'
 
     # top rail: company lockup + what he is
     b += f'<g style="{anim("fade", .7, .1)}">{lockup(40, 32, INK)}</g>'
@@ -282,8 +281,28 @@ def hero(profile):
           f'style="transform-origin:left;{anim("draw", .9, .7)}"/>')
     b += (f'<text x="40" y="343" class="s" font-size="13.5" fill="{INK}" style="{anim("fade", .8, 1.1)}">'
           f'Eyes watching. Brain thinking. <tspan fill="{GOLD}">Skills executing.</tspan></text>')
-    return svg(w, h, "Ahmad Meselmani, founder of Meselmani Lens. Eyes watching. Brain thinking. Skills executing.",
-               ("d", "s", "l", "mono", "monob"), b, defs)
+    return b, defs
+
+
+HERO_LABEL = "Ahmad Meselmani, founder of Meselmani Lens. Eyes watching. Brain thinking. Skills executing."
+HERO_FONTS = ("d", "s", "l", "mono", "monob")
+
+
+def hero(profile):
+    w, h = 880, 366
+    body, defs = hero_parts(profile)
+    return svg(w, h, HERO_LABEL, HERO_FONTS, frame(w, h, BG) + body, defs)
+
+
+def banner(profile, w, h, scale, x, y):
+    """Full-bleed social banner: the hero, kept clear of the avatar in the bottom-left corner."""
+    body, defs = hero_parts(profile)
+    gw = h * 1.9
+    b = f'<rect width="{w}" height="{h}" fill="{BG}"/>'
+    b += (f'<svg x="{-gw * .16:.0f}" y="{h * .12:.0f}" width="{gw:.0f}" height="{gw * 487 / 1448:.0f}" '
+          f'viewBox="0 0 1448 487" opacity=".055"><path d="{GLASSES}" fill="{INK}" fill-rule="evenodd"/></svg>')
+    b += f'<g transform="translate({x} {y}) scale({scale})">{body}</g>'
+    return svg(w, h, HERO_LABEL, HERO_FONTS, b, defs)
 
 
 ICONS = {
@@ -435,6 +454,10 @@ def main():
     for i, name in enumerate(FEATURED):
         if name in profile["repos"]:
             out[f"repo-{name}"] = repo_card(name, profile["repos"][name], .1 + i * .12)
+    if os.environ.get("BANNERS") == "1":  # social banners, rendered on demand (see README)
+        (ROOT / "banners").mkdir(exist_ok=True)
+        (ROOT / "banners" / "x-1500x500.svg").write_text(banner(profile, 1500, 500, 1.2, 400, 30))
+        (ROOT / "banners" / "linkedin-1584x396.svg").write_text(banner(profile, 1584, 396, 1.0, 640, 15))
     for name, content in out.items():
         (CARDS / f"{name}.svg").write_text(content)
     print(f"rendered {len(out)} cards -> {CARDS}  (total={st['total']}, stars={profile['stars']})")
