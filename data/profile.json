@@ -3,6 +3,12 @@
  "location": "Lebanon",
  "stars": 53,
  "repos": {
+  "ahmadmeselmani": {
+   "description": "About Me",
+   "language": "Python",
+   "stars": 1,
+   "forks": 0
+  },
   "ai_summarizer": {
    "description": "AI summarizer app",
    "language": "JavaScript",
@@ -44,12 +50,6 @@
    "language": "Go",
    "stars": 2,
    "forks": 1
-  },
-  "mr-meselmani": {
-   "description": "About Me",
-   "language": "",
-   "stars": 1,
-   "forks": 0
   },
   "nestjs-starter-kit": {
    "description": "\ud83c\udff9\ud83d\udc51 A starter kit for NestJS with Prisma, Passport, Zod, Swagger, and more. Built to be a solid foundation for YOUR next project \ud83d\udc51\ud83c\udff9.",
