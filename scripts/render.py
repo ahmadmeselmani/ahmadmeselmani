@@ -243,14 +243,14 @@ def seal(cx, cy, r):
 
 
 def hero(profile):
-    w, h = 880, 340
+    w, h = 880, 366
     name = 'class="d" font-size="76" letter-spacing="1"'
     defs = (f'<clipPath id="nm"><text x="38" y="236" {name}>MESELMANI</text></clipPath>'
             '<path id="ring" d="M 8,32 A 24,24 0 1,1 56,32 A 24,24 0 1,1 8,32"/>'
             f'<radialGradient id="glow"><stop offset="0" stop-color="{GOLD}" stop-opacity=".16"/>'
             f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>')
     b = frame(w, h, BG)
-    b += f'<circle cx="728" cy="178" r="190" fill="url(#glow)" style="{anim("fade", 1.6, .4)}"/>'
+    b += f'<circle cx="728" cy="160" r="190" fill="url(#glow)" style="{anim("fade", 1.6, .4)}"/>'
 
     # top rail: company lockup + what he is
     b += f'<g style="{anim("fade", .7, .1)}">{lockup(40, 32, INK)}</g>'
@@ -266,17 +266,21 @@ def hero(profile):
     b += (f'<g style="{anim("rise", .8, .3)}"><text x="38" y="236" {name} fill="{INK}">MESELMANI</text>'
           f'<g clip-path="url(#nm)"><g style="animation:sweep 5.5s ease-in-out 1.5s infinite both">'
           f'<rect x="-180" y="170" width="120" height="80" fill="{GOLD}" transform="skewX(-20)"/></g></g></g>')
-    place = f"  ·  {esc(profile['location'])}" if profile["location"] else ""
-    b += (f'<text x="40" y="272" class="m" font-size="12.5" fill="{MUTED}" style="{anim("fade", .8, .7)}">'
-          f'<tspan fill="{INK}">Founder, Meselmani Lens</tspan>  ·  TypeScript / Go / Linux{place}</text>')
+    # spec plate: two titles, stack, base
+    rows = [(40, "ROLE", "Software Engineer"), (214, "FOUNDER", "Meselmani Lens"),
+            (366, "STACK", "TypeScript / Go / Linux"), (590, "BASE", profile["location"] or "Earth")]
+    for i, (x, k, v) in enumerate(rows):
+        b += (f'<g style="{anim("rise", .6, .55 + i * .09)}">'
+              f'<text x="{x}" y="272" class="m" font-size="10.5" fill="{GOLD}" letter-spacing="1.6">{k}</text>'
+              f'<text x="{x}" y="292" class="m" font-size="13" fill="{INK}">{esc(v)}</text></g>')
 
     # seal
-    b += f'<g class="fb" style="{anim("pop", .9, .6)}">{seal(728, 178, 82)}</g>'
+    b += f'<g class="fb" style="{anim("pop", .9, .6)}">{seal(728, 160, 78)}</g>'
 
     # footer rule + slogan
-    b += (f'<rect x="40" y="294" width="800" height="1.5" fill="{GOLD}" class="fb" '
+    b += (f'<rect x="40" y="316" width="800" height="1.5" fill="{GOLD}" class="fb" '
           f'style="transform-origin:left;{anim("draw", .9, .7)}"/>')
-    b += (f'<text x="40" y="319" class="s" font-size="13.5" fill="{INK}" style="{anim("fade", .8, 1.1)}">'
+    b += (f'<text x="40" y="343" class="s" font-size="13.5" fill="{INK}" style="{anim("fade", .8, 1.1)}">'
           f'Eyes watching. Brain thinking. <tspan fill="{GOLD}">Skills executing.</tspan></text>')
     return svg(w, h, "Ahmad Meselmani, founder of Meselmani Lens. Eyes watching. Brain thinking. Skills executing.",
                ("d", "s", "l", "mono", "monob"), b, defs)
