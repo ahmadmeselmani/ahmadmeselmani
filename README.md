@@ -13,6 +13,7 @@
 
 <img src="./cards/graph.svg" width="100%" alt="Contribution graph" />
 
-<a href="https://x.com/ahmadmeselmanii"><img src="./cards/link-x.svg" width="32.5%" alt="X: @ahmadmeselmanii" /></a>
-<a href="https://www.threads.com/@ahmad.meselmanii"><img src="./cards/link-threads.svg" width="32.5%" alt="Threads: @ahmad.meselmanii" /></a>
-<a href="https://github.com/meselmanilens"><img src="./cards/link-lens.svg" width="32.5%" alt="Company: Meselmani Lens" /></a>
+<a href="https://x.com/ahmadmeselmanii"><img src="./cards/link-x.svg" width="24.4%" alt="X: @ahmadmeselmanii" /></a>
+<a href="https://www.linkedin.com/in/ahmadmeselmani/"><img src="./cards/link-linkedin.svg" width="24.4%" alt="LinkedIn: in/ahmadmeselmani" /></a>
+<a href="https://www.threads.com/@ahmad.meselmanii"><img src="./cards/link-threads.svg" width="24.4%" alt="Threads: @ahmad.meselmanii" /></a>
+<a href="https://github.com/meselmanilens"><img src="./cards/link-lens.svg" width="24.4%" alt="Company: Meselmani Lens" /></a>

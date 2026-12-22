@@ -436,7 +436,7 @@ def repo_card(name, repo, delay):
 
 def social(label, handle, glyph, delay):
     """Link pill for the footer row: gold ring, where it goes, and the handle."""
-    w, h = 400, 92
+    w, h = 292, 92
     b = f'<g style="{anim("rise", .7, delay)}">' + frame(w, h, PANEL, LINE, 46)
     b += (f'<circle cx="46" cy="46" r="27" fill="{DEEP}" stroke="{GOLD}" stroke-width="1.6"/>'
           f'<circle cx="46" cy="46" r="27" fill="none" stroke="{GOLD}" stroke-width="1.5" class="fb" '
@@ -445,17 +445,16 @@ def social(label, handle, glyph, delay):
         b += (f'<svg x="27" y="39.6" width="38" height="12.8" viewBox="0 0 1448 487">'
               f'<path d="{GLASSES}" fill="{INK}" fill-rule="evenodd"/></svg>')
     else:
-        b += (f'<text x="46" y="55.5" class="d" font-size="26" text-anchor="middle" '
+        b += (f'<text x="46" y="{55.5 if len(glyph) == 1 else 54}" class="d" font-size="{26 if len(glyph) == 1 else 22}" text-anchor="middle" '
               f'fill="{INK}">{esc(glyph)}</text>')
     b += (f'<text x="90" y="40" class="m b" font-size="12.5" fill="{GOLD}" letter-spacing="2.2">{esc(label)}</text>'
           f'<text x="90" y="63" class="m" font-size="16.5" fill="{INK}">{esc(handle)}</text>')
-    b += (f'<g class="fb" style="animation:nudge 2.4s ease-in-out {delay + 1.2:.2f}s infinite">'
-          f'<path d="M346 54 L362 38 M350 38 H362 V50" fill="none" stroke="{MUTED}" stroke-width="2.4" '
-          f'stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+    b += '</g>'
     return svg(w, h, f"{label}: {handle}", ("d", "mono", "monob"), b)
 
 
 SOCIALS = [("link-x", "X", "@ahmadmeselmanii", "X"),
+           ("link-linkedin", "LINKEDIN", "in/ahmadmeselmani", "in"),
            ("link-threads", "THREADS", "@ahmad.meselmanii", "@"),
            ("link-lens", "COMPANY", "Meselmani Lens", "glasses")]
 
