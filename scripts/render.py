@@ -267,7 +267,7 @@ def hero(profile):
           f'<g clip-path="url(#nm)"><g style="animation:sweep 5.5s ease-in-out 1.5s infinite both">'
           f'<rect x="-180" y="170" width="120" height="80" fill="{GOLD}" transform="skewX(-20)"/></g></g></g>')
     # spec plate: two titles, stack, base
-    rows = [(40, "ROLE", "Software Engineer"), (214, "FOUNDER", "Meselmani Lens"),
+    rows = [(40, "FOUNDER", "Meselmani Lens"), (192, "ROLE", "Software Engineer"),
             (366, "STACK", "TypeScript / Go / Linux"), (590, "BASE", profile["location"] or "Earth")]
     for i, (x, k, v) in enumerate(rows):
         b += (f'<g style="{anim("rise", .6, .55 + i * .09)}">'
